@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Micromanage requirement gate",
+    "description": "Requirement gate for DeepSeek Harness: keep the agent reading, asking, and recording until the ledger closes; write-class tools are denied while it stays open. The ledger lives in the project and can be committed, reviewed, and audited.",
+    "detail": "docs/DETAIL.md"
+  }
+}

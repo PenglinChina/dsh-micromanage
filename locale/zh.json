@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Micromanage 需求闸门",
+    "description": "需求闸门：把需求问到账本关闭才放行写入。技能注入 + 写前拦截（pre-execute deny）+ 写后提示，账本跟着项目进 git，可审计可追溯。",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,8 @@
+# Micromanage bundle layer. 安装 = 把这个目录当插件装进来；下面这行挂载插件。
+# 本仓库是 micromanage 的 DSH-only 变体：只提供 DeepSeek Harness 插件，不含其他宿主适配。
+# 部署时想关门禁，在 profile 的 cordis.patch.yml 里覆盖（patch 整体替换 config，要写全）。
+- insert:
+    - id: micromanage
+      name: 'dsh-micromanage'
+      config:
+        gate: true

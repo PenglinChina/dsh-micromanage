@@ -1,0 +1,61 @@
+{
+  "name": "dsh-micromanage",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Requirement gate for DeepSeek Harness: interrogate the task until the ledger closes, then let the agent work.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PenglinChina/dsh-micromanage.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "bin": {
+    "mm": "src/cli.js"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "skills",
+    "locale",
+    "docs",
+    "icon.svg",
+    "index.js",
+    "cordis.patch.yml",
+    "README.md",
+    "README.en.md",
+    "README.ja.md",
+    "DESIGN.md",
+    "DESIGN.en.md",
+    "DESIGN.ja.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=18.19.0"
+  },
+  "scripts": {
+    "test": "node tests/run.mjs",
+    "smoke": "node src/cli.js doctor"
+  },
+  "keywords": [
+    "requirements",
+    "gate",
+    "agents",
+    "harness",
+    "skill",
+    "guardrail",
+    "dsh",
+    "deepseek"
+  ]
+}
