@@ -1,0 +1,87 @@
+name: Publish
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+# 发布不能互相竞争：npm 会先暂存版本再定稿，并发发布会 409；
+# 对已发布版本重跑会 403。串行化 + 「已发布即跳过」让重跑保持绿色。
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+
+      - name: Syntax check
+        run: node --check index.js
+
+      # 本仓库没有构建步骤（纯 ESM、零依赖）；这里检查的是 DSH 插件包本身：
+      # bundle patch、Plugins 页要用的 locale / DETAIL / icon 必须都在。
+      - name: Check the plugin manifest
+        run: |
+          node -e "
+          const fs = require('node:fs');
+          const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+          const required = ['index.js', 'cordis.patch.yml', 'locale/en.json', 'locale/zh.json', 'docs/DETAIL.md', 'icon.svg', 'skills/micromanage/SKILL.md'];
+          const missing = required.filter((f) => !fs.existsSync(f));
+          if (missing.length) { console.error('missing files: ' + missing.join(', ')); process.exit(1); }
+          if (!pkg.dsh || !pkg.dsh.bundle || pkg.dsh.bundle.patch !== './cordis.patch.yml') { console.error('dsh.bundle.patch must be ./cordis.patch.yml'); process.exit(1); }
+          if (!pkg.exports || !pkg.exports['./icon'] || !pkg.exports['./locale/*.json']) { console.error('exports must expose ./icon and ./locale/*.json'); process.exit(1); }
+          for (const f of ['locale/en.json', 'locale/zh.json']) {
+            const meta = JSON.parse(fs.readFileSync(f, 'utf8')).meta || {};
+            if (!meta.title || !meta.description) { console.error(f + ' is missing meta.title/meta.description'); process.exit(1); }
+          }
+          console.log('plugin manifest ok');
+          "
+
+      - name: Test
+        run: npm test
+
+      - name: Read the package version
+        id: version
+        run: |
+          VERSION=$(node -e "console.log(require('./package.json').version)")
+          echo "value=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Check the tag matches the package version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          if [ "$TAG" != "${{ steps.version.outputs.value }}" ]; then
+            echo "::error::tag v$TAG does not match package.json version ${{ steps.version.outputs.value }}"
+            exit 1
+          fi
+
+      - name: Check whether the version is already on npm
+        id: published
+        run: |
+          if npm view "dsh-micromanage@${{ steps.version.outputs.value }}" version >/dev/null 2>&1; then
+            echo "value=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "value=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # 对已发布版本重跑是 no-op 而不是失败：重试安全，run 保持绿色。
+      - name: Publish
+        if: steps.published.outputs.value == 'false'
+        run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.DSH_MICROMANAGE_NPM_TOKEN }}
+
+      - name: Report an already-published version
+        if: steps.published.outputs.value == 'true'
+        run: echo "::notice::dsh-micromanage@${{ steps.version.outputs.value }} is already on npm; nothing to publish."
