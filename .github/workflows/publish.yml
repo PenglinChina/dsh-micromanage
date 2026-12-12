@@ -36,7 +36,7 @@ jobs:
           node -e "
           const fs = require('node:fs');
           const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
-          const required = ['index.js', 'cordis.patch.yml', 'locale/en.json', 'locale/zh.json', 'docs/DETAIL.md', 'icon.svg', 'skills/micromanage/SKILL.md'];
+          const required = ['index.js', 'cordis.patch.yml', 'locale/en.json', 'locale/zh.json', 'docs/DETAIL.md', 'icon.png', 'skills/micromanage/SKILL.md'];
           const missing = required.filter((f) => !fs.existsSync(f));
           if (missing.length) { console.error('missing files: ' + missing.join(', ')); process.exit(1); }
           if (!pkg.dsh || !pkg.dsh.bundle || pkg.dsh.bundle.patch !== './cordis.patch.yml') { console.error('dsh.bundle.patch must be ./cordis.patch.yml'); process.exit(1); }

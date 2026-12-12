@@ -310,7 +310,7 @@ dsh-micromanage/
   cordis.patch.yml              # DSH bundle 行（id: micromanage，name: dsh-micromanage）
   locale/en.json, locale/zh.json  # Plugins 页的标题/描述（英 / 中）
   docs/DETAIL.md                # Plugins 页的详情文档
-  icon.svg                      # 插件图标
+  icon.png                      # 插件图标（512×512）
   skills/micromanage/SKILL.md   # ① 指令层（提问协议）
   src/
     cli.js                      # 命令分发（唯一的 I/O 边界）
@@ -402,7 +402,7 @@ dsh-micromanage/
 | 3 | 账本位置 | 项目内 `.micromanage/`，**默认进 git**；`--private` 走 `.git/info/exclude` | 账本成为可审计的团队资产 |
 | 4 | 首版宿主 | 本变体只做 DSH（L4 真门禁）；MCP 只留接口 | 单宿主交付：插件包自带 locale / DETAIL / icon；上游仓库保留多宿主分级 |
 | 5 | 签字强度 | **默认每次必签**，签字时提供「此后风险分级」与「此后全自动」两个降级动作 | 见 §9.1 |
-| 16 | 本仓库定位 | `dsh-micromanage` 是 DSH-only 变体：删除其他宿主适配，按 DSH 插件包交付 | 插件清单补齐 locale（中/英）、`docs/DETAIL.md`、`icon.svg`、bundle patch；测试只保留 DSH 适配器契约 |
+| 16 | 本仓库定位 | `dsh-micromanage` 是 DSH-only 变体：删除其他宿主适配，按 DSH 插件包交付 | 插件清单补齐 locale（中/英）、`docs/DETAIL.md`、`icon.png`、bundle patch；测试只保留 DSH 适配器契约 |
 
 ### 15.1 确认弹窗（第 5 条的具体形态）
 

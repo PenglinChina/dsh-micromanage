@@ -310,7 +310,7 @@ dsh-micromanage/
   cordis.patch.yml              # DSH bundle row (id: micromanage, name: dsh-micromanage)
   locale/en.json, locale/zh.json  # Plugins page title/description (en / zh)
   docs/DETAIL.md                # Plugins page detail document
-  icon.svg                      # plugin icon
+  icon.png                      # plugin icon (512×512)
   skills/micromanage/SKILL.md   # ① instruction layer (questioning protocol)
   src/
     cli.js                      # command dispatch (the only I/O boundary)
@@ -402,7 +402,7 @@ The upstream of `superpowers` is <https://github.com/obra/superpowers>; the `gri
 | 3 | Ledger location | in-project `.micromanage/`, **in git by default**; `--private` goes through `.git/info/exclude` | the ledger becomes an auditable team asset |
 | 4 | First-version host | this variant ships DSH only (L4, real gate); MCP keeps only the interface | single-host delivery: the plugin package carries locale / DETAIL / icon; the upstream repo keeps the multi-host ladder |
 | 5 | Sign-off strength | **sign every time by default**, offering "graded from now on" and "fully automatic from now on" at sign-off | see §9.1 |
-| 16 | Scope of this repo | `dsh-micromanage` is the DSH-only variant: other host adapters removed, delivered as a DSH plugin bundle | the manifest adds locale (zh/en), `docs/DETAIL.md`, `icon.svg`, and the bundle patch; tests keep only the DSH adapter contract |
+| 16 | Scope of this repo | `dsh-micromanage` is the DSH-only variant: other host adapters removed, delivered as a DSH plugin bundle | the manifest adds locale (zh/en), `docs/DETAIL.md`, `icon.png`, and the bundle patch; tests keep only the DSH adapter contract |
 
 ### 15.1 The confirmation prompt (the concrete form of decision 5)
 

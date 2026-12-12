@@ -310,7 +310,7 @@ dsh-micromanage/
   cordis.patch.yml              # DSH bundle 行（id: micromanage、name: dsh-micromanage）
   locale/en.json, locale/zh.json  # Plugins ページのタイトル/説明（英 / 中）
   docs/DETAIL.md                # Plugins ページの詳細文書
-  icon.svg                      # プラグインアイコン
+  icon.png                      # プラグインアイコン（512×512）
   skills/micromanage/SKILL.md   # ① 指示層（質問プロトコル）
   src/
     cli.js                      # コマンドディスパッチ（唯一の I/O 境界）
@@ -402,7 +402,7 @@ dsh-micromanage/
 | 3 | 台帳の位置 | プロジェクト内 `.micromanage/`、**デフォルトで git に入る**；`--private` は `.git/info/exclude` 経由 | 台帳が監査可能なチーム資産になる |
 | 4 | 初版ホスト | 本変体は DSH のみ（L4、本物のゲート）；MCP はインターフェースのみ | 単一ホスト納品：プラグインパッケージが locale / DETAIL / icon を同梱；上流リポジトリはマルチホストの段階設計を保つ |
 | 5 | 署名の強さ | **デフォルトは毎回署名**、署名時に「今後リスク段階」と「今後全自動」の二つの格下げアクションを提供 | §9.1 参照 |
-| 16 | 本リポジトリの位置づけ | `dsh-micromanage` は DSH-only 変体：他のホストアダプタを削除し、DSH プラグインパッケージとして提供する | マニフェストに locale（中/英）、`docs/DETAIL.md`、`icon.svg`、bundle patch を追加；テストは DSH アダプタ契約のみ残す |
+| 16 | 本リポジトリの位置づけ | `dsh-micromanage` は DSH-only 変体：他のホストアダプタを削除し、DSH プラグインパッケージとして提供する | マニフェストに locale（中/英）、`docs/DETAIL.md`、`icon.png`、bundle patch を追加；テストは DSH アダプタ契約のみ残す |
 
 ### 15.1 確認ダイアログ（決定 5 の具体的な形）
 

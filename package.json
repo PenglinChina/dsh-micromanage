@@ -17,7 +17,7 @@
   "exports": {
     ".": "./index.js",
     "./locale/*.json": "./locale/*.json",
-    "./icon": "./icon.svg",
+    "./icon": "./icon.png",
     "./package.json": "./package.json"
   },
   "files": [
@@ -25,7 +25,7 @@
     "skills",
     "locale",
     "docs",
-    "icon.svg",
+    "icon.png",
     "index.js",
     "cordis.patch.yml",
     "README.md",
